@@ -13,14 +13,15 @@ The objective of this project is to analyze login traffic and identify how crede
 Network traffic was captured using Wireshark by monitoring the loopback interface during a login attempt.
 
 ### 2. Traffic Generation
-A custom login page was used to simulate user authentication.
-The login form submitted credentials to login.php using the POST method.
+Two different login scenarios were used:
+- Custom login page (login.php)
+- DVWA login system
 
 
 ## 🔍 Analysis Performed
 
-### 🌐 HTTP POST Analysis
-HTTP traffic was filtered to identify login requests.
+### 🌐 Custom Login Analysis
+A custom login page was created to simulate authentication.
 A POST request to `/login.php` was observed.
 
 The request contained form data including:
@@ -28,6 +29,15 @@ The request contained form data including:
 - Password
 
 This confirms that login credentials were transmitted through the network.
+
+### 🌐 DVWA Login Analysis
+Login activity from DVWA was captured and analyzed.
+
+Observed:
+- Requests to `/dvwa/login.php`
+- Login credentials transmitted via HTTP
+
+Filtering was required to isolate DVWA traffic from background browser activity.
 
 ### 🔗 TCP Stream Analysis
 TCP Stream analysis was used to view the full communication between client and server.
@@ -41,11 +51,16 @@ This helped in understanding how data flows during authentication.
 
 ## 📸 Screenshots
 
-### HTTP POST Request
+### Custom Login Request
 ![POST](images/post.png)
+
+### DVWA Login Request
+![dvwaPOST](images/dvwaPOST.png)
 
 ### TCP Stream
 ![loginTraffic](images/loginTraffic.png)
+
+![dvwaTCP](images/dvwaTCP.png)
 
 
 ## 🔐 Security Insight

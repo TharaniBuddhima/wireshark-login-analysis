@@ -1,18 +1,33 @@
-Login Traffic Analysis using Wireshark
+Login Traffic Analysis using Wireshark (Custom + DVWA)
 
-1. HTTP POST Request Analysis
-The login process was captured using Wireshark.
-A POST request to /login.php was identified, indicating submission of login credentials.
-The request contained form data including username and password.
+1. Custom Login Page Analysis
+A custom login page was created to simulate authentication traffic.
 
-2. TCP Stream Analysis
-The TCP stream feature was used to observe the communication between client and server.
-The stream showed the exchange of request and response data during the login process.
+The login request was captured as an HTTP request to /login.php.
+Credentials were transmitted using the GET/POST method.
+This demonstrates an insecure implementation where sensitive data is exposed in plain text.
 
-3. Security Observation
-The login data was transmitted over HTTP, meaning it was not encrypted.
-Sensitive information such as username and password could be intercepted by attackers.
+2. DVWA Login Analysis
+Login activity from DVWA (Damn Vulnerable Web Application) was captured and analyzed.
+HTTP requests to /dvwa/login.php were identified.
+Depending on the configuration, credentials were transmitted using GET or POST methods.
+Due to browser background traffic, filtering was required to locate the correct login packets.
+
+3. TCP Stream Analysis
+TCP Stream analysis was performed for both login scenarios.
+
+The stream showed:
+- Request data sent from client
+- Response returned from server
+
+In some cases, data appeared encrypted or encoded, especially when modern browser behavior was involved.
+
+4. Security Analysis
+- HTTP communication exposes sensitive data
+- GET method reveals credentials in URLs
+- Lack of HTTPS encryption allows interception of login data
 
 Conclusion:
-This analysis demonstrates how login credentials can be captured in plaintext when insecure protocols are used.
-It highlights the importance of using HTTPS to protect sensitive user data.
+This project demonstrates how login traffic can be analyzed using Wireshark in both controlled and vulnerable environments.
+It highlights security risks and the importance of secure communication protocols.
+
