@@ -1,0 +1,18 @@
+Login Traffic Analysis using Wireshark
+
+1. HTTP POST Request Analysis
+The login process was captured using Wireshark.
+A POST request to /login.php was identified, indicating submission of login credentials.
+The request contained form data including username and password.
+
+2. TCP Stream Analysis
+The TCP stream feature was used to observe the communication between client and server.
+The stream showed the exchange of request and response data during the login process.
+
+3. Security Observation
+The login data was transmitted over HTTP, meaning it was not encrypted.
+Sensitive information such as username and password could be intercepted by attackers.
+
+Conclusion:
+This analysis demonstrates how login credentials can be captured in plaintext when insecure protocols are used.
+It highlights the importance of using HTTPS to protect sensitive user data.
